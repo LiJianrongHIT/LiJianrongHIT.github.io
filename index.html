@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>李建融 Jianrong Li</title>
+<meta name="description" content="李建融（Jianrong Li），哈尔滨工业大学智能机器人专业本科生，研究空间机械臂动力学与柔顺控制、机器人本体与控制协同设计、机构设计。">
+<meta property="og:title" content="Jianrong Li 李建融 · Harbin Institute of Technology">
+<meta property="og:description" content="Space-manipulator dynamics and compliant control · Robot body–controller co-design · Mechanism design">
+<meta property="og:image" content="assets/avatar.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232c4a7c'/%3E%3Ctext x='32' y='42' font-size='28' font-weight='700' text-anchor='middle' fill='%23fff' font-family='Arial,sans-serif'%3EJL%3C/text%3E%3C/svg%3E">
+<script>
+(function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}})();
+</script>
+<style>
+:root{
+  --bg:#fcfcfd; --card:#ffffff; --ink:#111827; --ink2:#4b5563; --ink3:#6b7280; --line:#e5e7eb; --line2:#eef0f3;
+  --accent:#2c4a7c; --accent-bg:#eaf0fb; --hot:#c2410c; --hot-bg:#fff1e8; --ok:#0f766e; --ok-bg:#e7f6f4;
+  --shadow:0 1px 2px rgba(16,24,40,.04),0 4px 14px rgba(16,24,40,.06);
+  --sans:Inter,"Segoe UI",-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",Roboto,Helvetica,Arial,sans-serif;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#0f1115; --card:#161a21; --ink:#e7eaf0; --ink2:#b3bac6; --ink3:#8b93a1; --line:#262c36; --line2:#1e232b;
+  --accent:#8fb0ea; --accent-bg:#1c2738; --hot:#f2a36e; --hot-bg:#2d2118; --ok:#6fd1c4; --ok-bg:#15292a;
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 4px 14px rgba(0,0,0,.3); color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1115; --card:#161a21; --ink:#e7eaf0; --ink2:#b3bac6; --ink3:#8b93a1; --line:#262c36; --line2:#1e232b;
+    --accent:#8fb0ea; --accent-bg:#1c2738; --hot:#f2a36e; --hot-bg:#2d2118; --ok:#6fd1c4; --ok-bg:#15292a;
+    --shadow:0 1px 2px rgba(0,0,0,.35),0 4px 14px rgba(0,0,0,.3); color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;display:block}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+html[data-lang="zh"] .en{display:none!important}
+html[data-lang="en"] .zh{display:none!important}
+
+.wrap{max-width:1010px;margin:0 auto;padding:0 20px}
+
+/* floating controls */
+.ctrl{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:16px;z-index:30;display:flex;gap:8px}
+.pill-grp{display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px;box-shadow:var(--shadow)}
+.pill-grp button{all:unset;cursor:pointer;font-size:13px;line-height:1;padding:7px 11px;border-radius:999px;color:var(--ink3);display:flex;align-items:center}
+.pill-grp button[aria-pressed="true"]{background:var(--accent-bg);color:var(--accent);font-weight:600}
+.pill-grp svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8}
+
+/* header */
+header.top{display:flex;align-items:center;justify-content:center;gap:36px;padding:56px 0 30px;border-bottom:1px solid var(--line)}
+.avatar{width:148px;height:148px;border-radius:50%;object-fit:cover;box-shadow:0 6px 18px rgba(16,24,40,.16);border:3px solid var(--card);flex:none}
+.who h1{margin:0;font-size:38px;line-height:1.15;letter-spacing:-.01em;font-weight:700}
+.who h1 .alt{font-weight:400;color:var(--ink3);font-size:22px;margin-left:12px}
+.who .sub{color:var(--ink3);margin:8px 0 2px;font-size:16px;line-height:1.55}
+.who .mail{color:var(--ink3);font-size:15px}
+.icons{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.ibtn{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:500;color:var(--ink2);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;box-shadow:var(--shadow)}
+.ibtn:hover{text-decoration:none;color:var(--accent);border-color:var(--accent)}
+.ibtn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8}
+
+section{padding:30px 0 6px;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+h2{font-size:26px;margin:0 0 16px;letter-spacing:-.01em}
+h2 small{font-size:14px;font-weight:400;color:var(--ink3);margin-left:10px}
+.about p{margin:0 0 14px;color:var(--ink)}
+.about b{font-weight:600}
+.hl{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:14px 18px;margin:4px 0 22px;box-shadow:var(--shadow)}
+.hl ul{margin:0;padding-left:18px}
+.hl li{margin:3px 0;font-size:15px;color:var(--ink2)}
+.hl li b{color:var(--ink)}
+.seek{color:var(--ink2);font-size:15px;margin:0 0 24px}
+.seek b{color:var(--hot)}
+
+/* news */
+.news{list-style:none;margin:0 0 18px;padding:0}
+.news li{padding:10px 0;border-bottom:1px solid var(--line2);font-size:15.5px}
+.news li:last-child{border-bottom:0}
+.news b{font-variant-numeric:tabular-nums}
+.news .older{display:none}
+.news.open .older{display:list-item}
+.more{all:unset;cursor:pointer;color:var(--accent);font-size:14.5px;margin:0 0 22px;display:inline-block}
+
+/* paper cards */
+.sub-h{font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin:8px 0 12px}
+.paper{display:grid;grid-template-columns:274px 1fr;gap:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.fig{margin:0}
+.fig .box{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;cursor:zoom-in}
+.fig .box img,.fig .box video{width:100%;height:100%;object-fit:contain}
+.fig .box.cover img,.fig .box.cover video{object-fit:cover}
+.fig figcaption{font-size:12.5px;color:var(--ink3);margin-top:6px;line-height:1.45}
+.paper h3{margin:0 0 4px;font-size:18.5px;line-height:1.38;font-weight:650}
+.authors{margin:0 0 8px;color:var(--ink2);font-size:15px}
+.authors b{color:var(--ink);font-weight:650}
+.badges{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 9px;align-items:center}
+.venue{display:inline-block;font-size:14px;font-weight:600;color:var(--accent);background:var(--accent-bg);border-radius:999px;padding:3px 12px}
+.venue.rev{color:var(--ink2);background:var(--line2)}
+.role{font-size:13px;font-weight:600;color:var(--hot);background:var(--hot-bg);border-radius:999px;padding:3px 10px}
+.metric{font-size:12.5px;color:var(--ink3);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.tldr{margin:0 0 6px;font-size:15px;color:var(--ink2);line-height:1.65}
+.mine{margin:0 0 10px;font-size:14px;color:var(--ink2)}
+.mine b{color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:4px 13px;background:var(--card)}
+.btn.primary{background:var(--accent-bg);color:var(--accent);border-color:transparent}
+.btn:hover{text-decoration:none;border-color:var(--accent);color:var(--accent)}
+.btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2}
+
+/* projects */
+.proj{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:var(--shadow)}
+.proj h3{margin:0 0 4px;font-size:19px;line-height:1.38}
+.proj .award{display:inline-block;font-size:13px;font-weight:600;color:var(--hot);background:var(--hot-bg);border-radius:999px;padding:3px 11px;margin:2px 0 10px}
+.proj .meta{font-size:14px;color:var(--ink3);margin:0 0 10px}
+.gallery{display:grid;gap:10px;margin:4px 0 14px}
+.g4{grid-template-columns:2fr 1fr}
+.g4 .tall{grid-row:span 2}
+.g4 .tall .box{aspect-ratio:16/9;flex:none;height:auto}
+.side{display:grid;grid-template-columns:330px 1fr;gap:22px;align-items:start}
+.side .fig .box{aspect-ratio:10/7}
+.g3{grid-template-columns:1.5fr 1fr 1fr}
+.gallery .fig .box{aspect-ratio:auto;height:100%}
+.gallery .fig{display:flex;flex-direction:column}
+.gallery .fig .box{flex:1;min-height:150px}
+.proj ul{margin:0;padding-left:20px;color:var(--ink2);font-size:15px}
+.proj li{margin:5px 0}
+.nums{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.num{font-size:13px;color:var(--ok);background:var(--ok-bg);border-radius:8px;padding:4px 10px}
+.num b{font-size:14.5px}
+
+/* education / honors */
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 2px;font-size:17px}
+.card .meta{color:var(--ink3);font-size:14px;margin-bottom:8px}
+.card ul{margin:0;padding-left:18px;font-size:15px;color:var(--ink2)}
+.card li{margin:3px 0}
+.honors{list-style:none;margin:0 0 20px;padding:0}
+.honors li{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--line2);font-size:15.5px}
+.honors li:last-child{border-bottom:0}
+.honors .d{color:var(--ink3);font-variant-numeric:tabular-nums;font-weight:600;font-size:14.5px}
+.honors .s{color:var(--hot);font-weight:600}
+
+footer{padding:26px 0 calc(36px + env(safe-area-inset-bottom,0px));color:var(--ink3);font-size:13.5px;text-align:center}
+
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(10,12,16,.86);display:flex;align-items:center;justify-content:center;z-index:50;padding:24px;cursor:zoom-out}
+.lb img,.lb video{max-width:min(1400px,96vw);max-height:90vh;border-radius:8px;background:#fff}
+.lb .cap{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;color:#d7dbe2;font-size:14px;padding:0 20px}
+
+@media (max-width:820px){
+  header.top{flex-direction:column;text-align:center;gap:16px;padding-top:70px}
+  .icons{justify-content:center}
+  .who h1 .alt{display:block;margin:6px 0 0}
+  .paper{grid-template-columns:1fr}
+  .edu{grid-template-columns:1fr}
+  .g4,.g3{grid-template-columns:1fr 1fr}
+  .g4 .tall{grid-row:auto;grid-column:1/-1}
+  .side{grid-template-columns:1fr}
+  .g3 .fig:first-child{grid-column:1/-1}
+  .honors li{grid-template-columns:78px 1fr}
+}
+@media print{.ctrl{display:none}}
+</style>
+</head>
+<body>
+
+<div class="ctrl">
+  <div class="pill-grp" role="group" aria-label="Language">
+    <button type="button" data-lang-set="zh" aria-pressed="true">中文</button>
+    <button type="button" data-lang-set="en" aria-pressed="false">EN</button>
+  </div>
+  <div class="pill-grp" role="group" aria-label="Theme">
+    <button type="button" data-theme-set="light" aria-label="Light"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <button type="button" data-theme-set="dark" aria-label="Dark"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+  </div>
+</div>
+
+<div class="wrap">
+<header class="top">
+  <img class="avatar" src="assets/avatar.jpg" alt="Jianrong Li">
+  <div class="who">
+    <h1><span class="zh">李建融</span><span class="en">Jianrong Li</span><span class="alt zh">Jianrong Li</span><span class="alt en">李建融</span></h1>
+    <div class="sub"><span class="zh">哈尔滨工业大学 · 未来技术学院 · 智能机器人专业 2024 级本科生</span><span class="en">Undergraduate @ Harbin Institute of Technology · Intelligent Robotics</span></div>
+    <div class="mail"><span class="zh">邮箱：</span><span class="en">Email: </span>2024111173 at stu.hit.edu.cn　·　<span class="zh">电话（微信同号）：</span><span class="en">Phone/WeChat: </span>+86 176 6398 1718</div>
+    <div class="icons">
+      <a class="ibtn" href="mailto:2024111173@stu.hit.edu.cn"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
+      <a class="ibtn" href="assets/CV_LiJianrong_cn.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span class="zh">简历</span><span class="en">CV (Chinese)</span></a>
+      <a class="ibtn" href="https://orcid.org/0009-0001-9251-5866" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M8.5 10v7M8.5 7.2v.1M11.5 17v-7h2.4a3.5 3.5 0 0 1 0 7Z"/></svg>ORCID</a>
+    </div>
+  </div>
+</header>
+
+<section class="about" id="about">
+  <p class="zh">我是哈尔滨工业大学未来技术学院智能机器人专业 2024 级本科生（GPA 3.94/4.00，专业排名 3/101），在哈工大航天学院魏承课题组从事空间机器人研究。我关注机器人的“身体”：<b>空间机械臂动力学与柔顺控制</b>、<b>机器人本体与控制的协同设计</b>，以及<b>机构设计</b>；也对机器人学习型控制（强化学习、仿真到实物迁移）很感兴趣。</p>
+  <p class="en">I am an undergraduate in Intelligent Robotics at the School of Future Technology, Harbin Institute of Technology (GPA 3.94/4.00, ranked 3/101), doing space-robotics research in Cheng Wei’s group at the School of Astronautics, HIT. I work on the physical side of robots: <b>space-manipulator dynamics and compliant control</b>, <b>co-design of robot bodies and controllers</b>, and <b>mechanism design</b>. I am also interested in learning-based robot control, including reinforcement learning and sim-to-real transfer.</p>
+  <div class="hl">
+    <ul class="zh">
+      <li><b>AST</b>（Aerospace Science and Technology，中科院一区 Top，IF 6.4）：学生第一作者，已发表</li>
+      <li><b>ENB</b>（Energy and Buildings，JCR Q1，中科院二区 Top，IF 8.0）：唯一第一作者兼通讯作者，已发表</li>
+      <li><b>AA</b>（Acta Astronautica，JCR Q1，IF 3.7）：唯一第一作者，在投</li>
+      <li><b>AST</b>：第二作者，在投　·　<b>IEEE FASTA 2026</b>：EI 会议论文 3 篇</li>
+      <li>“挑战杯”揭榜挂帅擂台赛<b>全国一等奖</b>（项目负责人）　·　国家级大创结题一等（负责人）　·　本科生国家奖学金</li>
+    </ul>
+    <ul class="en">
+      <li><b>AST</b> (Aerospace Science and Technology, JCR Q1, IF 6.4): student first author, published</li>
+      <li><b>ENB</b> (Energy and Buildings, JCR Q1, IF 8.0): sole first &amp; corresponding author, published</li>
+      <li><b>AA</b> (Acta Astronautica, JCR Q1, IF 3.7): sole first author, under review</li>
+      <li><b>AST</b>: second author, under review　·　<b>IEEE FASTA 2026</b>: three conference papers (EI)</li>
+      <li><b>National First Prize</b>, “Challenge Cup” Open-Call Competition (team leader) · National Undergraduate Innovation Program, rated Excellent (PI) · National Scholarship</li>
+    </ul>
+  </div>
+  <p class="seek zh"><b>正在申请 2027 年推免直博。</b>寒暑假可以到课题组线下实习，学期中可以远程参与科研。</p>
+  <p class="seek en"><b>I am applying for direct-entry PhD programs</b> through China’s 2027 recommendation-based admission (PhD entry in 2028). I am available for on-site research internships during winter and summer breaks, and remote research during the semester.</p>
+
+  <h2><span class="zh">动态</span><span class="en">News</span></h2>
+  <ul class="news" id="news">
+    <li><b>11/2026</b>: <span class="zh">“后羿”在轨碎片清理卫星获 2026 年度“挑战杯”揭榜挂帅擂台赛（高端装备领域）<b>全国一等奖</b>，本人任项目负责人。</span><span class="en">Our debris-removal satellite <b>“Houyi”</b> won the <b>National First Prize</b> of the 2026 “Challenge Cup” Open-Call Competition (High-End Equipment); I led the team.</span></li>
+    <li><b>11/2026</b>: <span class="zh">第二作者论文（绳驱空间灵巧手的不确定性门控在轨重标定）投稿 <i>Aerospace Science and Technology</i>。</span><span class="en">Second-author paper on uncertainty-gated recalibration for tendon-driven space dexterous hands submitted to <i>Aerospace Science and Technology</i>.</span></li>
+    <li><b>10/2026</b>: <span class="zh">唯一第一作者论文被 <i>Energy and Buildings</i> 接收。</span><span class="en">Sole-first-author paper accepted by <i>Energy and Buildings</i>.</span></li>
+    <li><b>10/2026</b>: <span class="zh">获“善义奖学金”一等奖（院士奖学金，全院唯一）。</span><span class="en">Received the Shanyi Scholarship, First Class (academician-endowed; sole recipient in the school).</span></li>
+    <li><b>08/2026</b>: <span class="zh">参加牛津大学 Wadham College 研学项目，获优秀学员。</span><span class="en">Outstanding Participant, Wadham College (University of Oxford) study programme.</span></li>
+    <li><b>07/2026</b>: <span class="zh">学生第一作者论文被 <i>Aerospace Science and Technology</i> 接收。</span><span class="en">Student-first-author paper accepted by <i>Aerospace Science and Technology</i>.</span></li>
+    <li class="older"><b>05/2026</b>: <span class="zh">3 篇合作论文在 IEEE FASTA 2026（秦皇岛）发表。</span><span class="en">Three co-authored papers presented at IEEE FASTA 2026, Qinhuangdao.</span></li>
+    <li class="older"><b>05/2026</b>: <span class="zh">美国大学生数学建模竞赛 Finalist（前 0.2%）。</span><span class="en">Finalist, Mathematical Contest in Modeling (top 0.2%).</span></li>
+    <li class="older"><b>12/2025</b>: <span class="zh">获本科生国家奖学金。</span><span class="en">Received the National Scholarship for undergraduates.</span></li>
+  </ul>
+  <button class="more" type="button" id="moreNews"><span class="zh">展开更早动态 ▾</span><span class="en">Show older news ▾</span></button>
+</section>
+
+<section id="publications">
+  <h2><span class="zh">论文</span><span class="en">Publications</span><small><span class="zh">* 通讯作者</span><span class="en">* corresponding author</span></small></h2>
+  <div class="sub-h"><span class="zh">期刊论文</span><span class="en">Journal articles</span></div>
+
+  <article class="paper">
+    <figure class="fig"><div class="box"><img src="assets/pub_ast.jpg" alt="Three-arm ground experiment platform"></div><figcaption><span class="zh">三臂地面实验平台（目标卫星、MLI、力传感器、测距相机）</span><span class="en">Three-arm ground platform: target satellite, MLI, F/T sensor, ranging camera</span></figcaption></figure>
+    <div>
+      <h3>Multi-arm collaborative on-orbit manipulation of multi-layer insulation materials</h3>
+      <p class="authors">Qingsheng Wei, <b>Jianrong Li</b>, Yuejian Wang, Yueyang Wang, Yatao Zhao*, Shengxin Sun, Cheng Wei</p>
+      <div class="badges"><span class="venue">Aerospace Science and Technology (AST), 2026</span><span class="role"><span class="zh">学生第一作者</span><span class="en">Student first author</span></span><span class="metric"><span class="zh">中科院一区 Top</span><span class="en">CAS Zone 1 Top</span></span><span class="metric">JCR Q1</span><span class="metric">IF 6.4</span></div>
+      <p class="tldr"><span class="zh">用空间多臂机器人剥离失效卫星表面的多层隔热材料（MLI）。建立浮动基座、多臂与柔性薄膜（ANCF）的刚柔耦合动力学模型；捕获用任务空间阻抗控制，MLI 操作用导纳控制结合 RBF 神经网络协调。</span><span class="en">Peeling multi-layer insulation (MLI) off failed satellites with a space multi-arm robot: a rigid–flexible coupled model of the floating base, arms and film (ANCF); task-space impedance control for capture, and admittance control with RBF-network coordination for MLI manipulation.</span></p>
+      <p class="mine"><b><span class="zh">本人工作：</span><span class="en">My role: </span></b><span class="zh">编写多臂协同控制的仿真代码并完成仿真验证；在三台 7 自由度机械臂组成的地面平台上完成目标捕获与 MLI 剥离实验。</span><span class="en">wrote the multi-arm cooperative-control simulation code and completed its verification; ran the target-capture and MLI-peeling experiments on a ground platform of three 7-DOF manipulators.</span></p>
+      <div class="btns"><a class="btn primary" href="https://doi.org/10.1016/j.ast.2026.113310" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/></svg>Paper</a><a class="btn" href="#" data-lb="assets/ast_lab2.jpg" data-cap="Ground experiment: three 7-DOF arms peeling MLI from a target satellite"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/></svg><span class="zh">实验照片</span><span class="en">Experiment photo</span></a></div>
+    </div>
+  </article>
+
+  <article class="paper">
+    <figure class="fig"><div class="box"><img src="assets/eb_heat.jpg" alt="Full-year reference versus 12x24 surrogate"></div><figcaption><span class="zh">全年 8760 h 气象与 12×24 月度典型日降阶模型</span><span class="en">Full-year 8,760 h weather vs. the 12 × 24 monthly-typical-day surrogate</span></figcaption></figure>
+    <div>
+      <h3>Cross-climate ranking fidelity of a monthly-typical-day surrogate for passive-facade optimisation</h3>
+      <p class="authors"><b>Jianrong Li</b>*, Jin Zhang, Haobo Gao, Yuting Li</p>
+      <div class="badges"><span class="venue">Energy and Buildings (ENB), 2027</span><span class="role"><span class="zh">唯一第一作者 · 通讯作者</span><span class="en">Sole first &amp; corresponding author</span></span><span class="metric"><span class="zh">中科院二区 Top</span><span class="en">CAS Zone 2 Top</span></span><span class="metric">JCR Q1</span><span class="metric">IF 8.0</span></div>
+      <p class="tldr"><span class="zh">降阶模型通常只按预测误差评价，而优化依赖的是方案排序。本文检验“月度典型日”降阶热模型能否选出与全年仿真相同的被动立面设计：8 种气候、60 个设计的 Spearman 相关系数 0.981–0.999，首选设计在全部气候下均为全年仿真最优；NSGA-II 闭环优化与全年仿真驱动搜索的超体积差距不超过 0.32%；与 EnergyPlus 对照找出排序失效条件并给出使用规则。</span><span class="en">Surrogates are usually judged by prediction error, but optimisation only needs the right ranking. Across 8 climates and 60 designs, a monthly-typical-day reduced-order thermal model ranks passive-facade designs with Spearman ρ = 0.981–0.999, its top pick matches full-year simulation in every climate, and NSGA-II driven by it stays within 0.32% hypervolume of full-year search; an EnergyPlus comparison identifies when the ranking fails and gives rules of use.</span></p>
+      <p class="mine"><b><span class="zh">本人工作：</span><span class="en">My role: </span></b><span class="zh">选题、建模与代码实现、实验设计、论文撰写。这一“按决策评价低保真模型”的思路随后用到了空间机械臂设计上（见下一篇）。</span><span class="en">problem formulation, modelling and code, experiment design, writing. The idea of judging a low-fidelity model by the decisions it supports carried over to my space-manipulator work (next paper).</span></p>
+      <div class="btns"><a class="btn primary" href="https://doi.org/10.1016/j.enbuild.2026.118430" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/></svg>Paper</a></div>
+    </div>
+  </article>
+
+  <article class="paper">
+    <figure class="fig"><div class="box"><img src="assets/pub_aa.jpg" alt="Graphical abstract: controller-aware rigid screening"></div><figcaption><span class="zh">图形摘要：刚性筛选何时可信，以及 CARS 四步筛选</span><span class="en">Graphical abstract: when rigid screening can be trusted, and the four-step CARS pipeline</span></figcaption></figure>
+    <div>
+      <h3>A controller-aware rigid screening method for flexible-joint space manipulator design</h3>
+      <p class="authors"><b>Jianrong Li</b>, Donghui Wang, Ning Zhang, Shengxin Sun, Xiande Wu, Cheng Wei</p>
+      <div class="badges"><span class="venue rev"><span class="zh">在投</span><span class="en">Under review</span> · Acta Astronautica (AA)</span><span class="role"><span class="zh">唯一第一作者</span><span class="en">Sole first author</span></span><span class="metric">JCR Q1</span><span class="metric">IF 3.7</span></div>
+      <p class="tldr"><span class="zh">刚性关节模型看不到关节柔性，用它筛选的空间机械臂设计换成柔性关节后可能失稳。对自由漂浮 7 自由度机械臂的 300 组设计做刚/柔配对仿真，发现反馈位置决定刚性筛选是否会选出失稳设计；推导控制器刚度与阻尼的稳定性条件并构建闭环线性化预筛选，以约 1/50 的计算成本把失稳推荐从 259/701 降为 0；准静态柔度修正在 21 种电机侧工况中的 20 种里，把附加跟踪误差从最大 36 mm 降到 0.43 mm 以内。</span><span class="en">A rigid-joint model cannot see joint flexibility, so designs it selects may go unstable once the joints are flexible. Paired rigid/flexible simulations of 300 designs of a free-floating 7-DOF manipulator show that the feedback location decides whether rigid screening picks unstable designs. Stability conditions on controller stiffness and damping and a closed-loop linearised pre-screen cut unstable recommendations from 259/701 to 0 at about 1/50 of the cost; a quasi-static compliance correction brings the added tracking error from up to 36 mm to within 0.43 mm in 20 of 21 motor-side cases.</span></p>
+      <p class="mine"><b><span class="zh">本人工作：</span><span class="en">My role: </span></b><span class="zh">问题提出、理论推导、仿真实验、论文撰写。</span><span class="en">problem formulation, theory, simulation studies, writing.</span></p>
+      <div class="btns"><a class="btn" href="#" data-lb="assets/pub_aa.jpg" data-cap="Graphical abstract (under review at Acta Astronautica)"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/></svg><span class="zh">查看图形摘要</span><span class="en">Graphical abstract</span></a></div>
+    </div>
+  </article>
+
+  <article class="paper">
+    <figure class="fig"><div class="box"><img src="assets/pub_ugr.jpg" alt="UGR framework"></div><figcaption><span class="zh">UGR 框架：视觉自标定、概率状态重构与可信增量更新</span><span class="en">UGR: visual self-calibration, probabilistic reconstruction and trusted incremental updates</span></figcaption></figure>
+    <div>
+      <h3>An uncertainty-gated recalibration method for tendon-driven space dexterous hands with fallible visual references</h3>
+      <p class="authors">Shiwei Chen, <b>Jianrong Li</b>, Yatao Zhao, Haotian Zheng, Jiapeng Li, Cheng Wei*</p>
+      <div class="badges"><span class="venue rev"><span class="zh">在投</span><span class="en">Under review</span> · Aerospace Science and Technology (AST)</span><span class="role"><span class="zh">第二作者</span><span class="en">Second author</span></span><span class="metric"><span class="zh">中科院一区 Top</span><span class="en">CAS Zone 1 Top</span></span><span class="metric">JCR Q1</span></div>
+      <p class="tldr"><span class="zh">绳驱灵巧手在轨长期工作时，绳索位移到指尖位置的映射会漂移，而用来重标定的视觉参考本身也会出错。UGR 用概率 LSTM 集成从绳索位移重构指尖状态并给出不确定性，再用不确定性门控的自适应阈值筛掉有问题的视觉参考。在 18 自由度五指地面平台上，各轴重构 RMSE 均低于 1 mm；在 1% 误报率下识别出 90% 的有害视觉样本；增量更新把分布偏移数据上的误差从 2.773 mm 降到 1.952 mm。</span><span class="en">In long-duration operation the tendon-to-fingertip map of a tendon-driven hand drifts, and the onboard visual reference used to recalibrate it is itself fallible. UGR reconstructs fingertip states from tendon displacement with a probabilistic LSTM ensemble and screens each visual reference with an uncertainty-gated adaptive threshold. On an 18-DOF five-finger ground platform, axis-wise RMSE stays below 1 mm, 90% of harmful visual samples are flagged at a 1% false-alarm rate, and incremental updates cut the shifted-stream error from 2.773 to 1.952 mm.</span></p>
+      <p class="mine"><b><span class="zh">本人工作：</span><span class="en">My role: </span></b><span class="zh">软件实现、数据分析、验证、可视化，参与初稿撰写与修改。</span><span class="en">software, formal analysis, validation, visualisation, and writing (original draft, review &amp; editing).</span></p>
+    </div>
+  </article>
+
+  <div class="sub-h" style="margin-top:22px"><span class="zh">会议论文 · IEEE FASTA 2026（EI）</span><span class="en">Conference papers · IEEE FASTA 2026 (EI)</span></div>
+
+  <article class="paper">
+    <figure class="fig"><div class="box"><img src="assets/conf_excavation.jpg" alt="Robotic excavation setup"></div><figcaption><span class="zh">扩散策略挖掘：机械臂与模拟火星土</span><span class="en">Diffusion-policy excavation on simulated Martian soils</span></figcaption></figure>
+    <div>
+      <h3>Learning Soil-Adaptive Robotic Excavation via Diffusion Policy</h3>
+      <p class="authors">Zichun Ma, Jianqiao Zhang, <b>Jianrong Li</b>, Ning Zhang, Maoguo Li, Ziyi Xu, Shiyu Li, Shengxin Sun*</p>
+      <div class="badges"><span class="venue">IEEE FASTA 2026</span><span class="metric"><span class="zh">第 3 作者</span><span class="en">3rd author</span></span></div>
+      <p class="tldr"><span class="zh">力信号土壤编码器接入扩散策略，实现 5 种模拟火星土的自适应挖掘。</span><span class="en">A force-signal soil encoder conditions a diffusion policy for adaptive excavation across five simulated Martian soils.</span></p>
+      <div class="btns"><a class="btn primary" href="https://doi.org/10.1109/FASTA70174.2026.11549281" target="_blank" rel="noopener">Paper</a></div>
+    </div>
+  </article>
+
+  <article class="paper">
+    <figure class="fig"><div class="box"><img src="assets/conf_truss.jpg" alt="On-orbit truss assembly"></div><figcaption><span class="zh">在轨桁架装配中的空间机械臂</span><span class="en">Space manipulator in on-orbit truss assembly</span></figcaption></figure>
+    <div>
+      <h3>Precision Trajectory Tracking Control for Space Manipulators in On-Orbit Assembly Considering Truss Flexibility and Dynamic Coupling</h3>
+      <p class="authors">Maoguo Li, Xianglong Kong, <b>Jianrong Li</b>, Ning Zhang, Jianqiao Zhang, Zichun Ma, Shiyu Li, Ziyi Xu, Shengxin Sun*</p>
+      <div class="badges"><span class="venue">IEEE FASTA 2026</span><span class="metric"><span class="zh">第 3 作者</span><span class="en">3rd author</span></span></div>
+      <p class="tldr"><span class="zh">RBF 神经网络在线整定 ADRC 增益，抑制桁架柔性与动力学耦合。</span><span class="en">RBF-network online tuning of ADRC gains to suppress truss flexibility and dynamic coupling.</span></p>
+      <div class="btns"><a class="btn primary" href="https://doi.org/10.1109/FASTA70174.2026.11548895" target="_blank" rel="noopener">Paper</a></div>
+    </div>
+  </article>
+
+  <article class="paper">
+    <figure class="fig"><div class="box"><img src="assets/conf_asteroid.jpg" alt="Asteroid excavation control"></div><figcaption><span class="zh">柔性基座机械臂的小行星表面挖掘控制</span><span class="en">Flexible-base manipulator for asteroid-surface excavation</span></figcaption></figure>
+    <div>
+      <h3>Precision Force Control for a Flexible-Base Space Manipulator in Asteroid Surface Excavation Under Unknown Contact Forces</h3>
+      <p class="authors">Shiyu Li, Xianglong Kong, Ning Zhang, Jianqiao Zhang, Maoguo Li, Zichun Ma, Ziyi Xu, Shengxin Sun*, <b>Jianrong Li</b></p>
+      <div class="badges"><span class="venue">IEEE FASTA 2026</span><span class="metric"><span class="zh">合作作者</span><span class="en">Co-author</span></span></div>
+      <p class="tldr"><span class="zh">基座 ADRC 抑振，机械臂 RBF 变阻抗柔顺挖掘。</span><span class="en">ADRC for base vibration suppression, with RBF-based variable-impedance compliant excavation by the arm.</span></p>
+      <div class="btns"><a class="btn primary" href="https://doi.org/10.1109/FASTA70174.2026.11549438" target="_blank" rel="noopener">Paper</a></div>
+    </div>
+  </article>
+</section>
+
+<section id="projects">
+  <h2><span class="zh">科研项目</span><span class="en">Projects</span></h2>
+
+  <article class="proj">
+    <span class="award"><span class="zh">“挑战杯”揭榜挂帅擂台赛 · 全国一等奖 · 项目负责人 · 2026</span><span class="en">“Challenge Cup” Open-Call Competition · National First Prize · Team leader · 2026</span></span>
+    <h3><span class="zh">“后羿”：多臂协同与折纸可展的低成本在轨碎片清理服务卫星</span><span class="en">“Houyi”: a low-cost debris-removal servicing satellite with cooperative arms and origami deployables</span></h3>
+    <p class="meta"><span class="zh">方案设计｜有限元｜多体动力学仿真｜样机与实物实验</span><span class="en">Concept design · FEA · Multibody simulation · Prototypes and hardware tests</span></p>
+    <div class="gallery g4">
+      <figure class="fig tall"><div class="box cover"><video src="assets/hy_sim.mp4" poster="assets/hy_sim_poster.jpg" autoplay muted loop playsinline preload="metadata"></video></div><figcaption><span class="zh">MuJoCo 3 全流程仿真（加速播放）：三臂捕获翻滚目标、装袋、离轨</span><span class="en">Full-mission MuJoCo 3 simulation (accelerated): three arms capture a tumbling target, bag it and deorbit</span></figcaption></figure>
+      <figure class="fig"><div class="box cover"><video src="assets/hy_capture.mp4" poster="assets/hy_capture_poster.jpg" autoplay muted loop playsinline preload="metadata"></video></div><figcaption><span class="zh">KUKA KR500 零重力平台实物捕获</span><span class="en">Hardware capture on a KUKA KR500 zero-g platform</span></figcaption></figure>
+      <figure class="fig"><div class="box cover"><img src="assets/hy_origami.jpg" alt="Bistable Kresling origami prototype"></div><figcaption><span class="zh">“璇玑”双稳态 Kresling 折纸弹舱样机</span><span class="en">Bistable Kresling origami bay prototype</span></figcaption></figure>
+    </div>
+    <div class="nums">
+      <span class="num"><b>4 × 300 kg</b> <span class="zh">四类翻滚目标连续捕获（仿真）</span><span class="en">four tumbling-target types captured in sequence (simulation)</span></span>
+      <span class="num"><b>416 s</b> <span class="zh">捕获—装袋—离轨全流程</span><span class="en">capture → bagging → deorbit</span></span>
+      <span class="num"><b>2.74 kN</b> <span class="zh">每仓压垮门槛</span><span class="en">crush threshold per bay</span></span>
+      <span class="num"><b>~250 Pa</b> <span class="zh">充气即可弹开</span><span class="en">inflation to deploy</span></span>
+      <span class="num"><b>5</b> <span class="zh">收纳比</span><span class="en">stowage ratio</span></span>
+    </div>
+    <div class="btns" style="margin:0 0 10px"><a class="btn" href="#" data-lb="assets/hy_capture.jpg" data-cap="Compliant contact and multi-arm grasping on the zero-gravity platform"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/></svg><span class="zh">实物捕获照片</span><span class="en">Hardware photo</span></a><a class="btn" href="#" data-lb="assets/hy_sim.jpg" data-cap="Servicer with a central pass-through bay (render)"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/></svg><span class="zh">整星渲染</span><span class="en">Servicer render</span></a></div>
+    <ul>
+      <li><span class="zh">提出“归墟”中心贯通构型：三臂协同捕获目标后，目标穿过星体进入收纳袋，一颗星完成捕获与收纳，单次装载 1–4 个目标。</span><span class="en">Proposed a central pass-through configuration: after three arms capture a target, it passes through the spacecraft into a capture bag, so one satellite both captures and stows 1–4 targets per sortie.</span></li>
+      <li><span class="zh">在 MuJoCo 3 中搭建自由漂浮服务星、三臂、柔性吸附末端与收纳袋的全流程多体动力学仿真，用阻尼最小二乘逆解加零空间引导肘部外绕。</span><span class="en">Built the full-mission MuJoCo 3 multibody simulation (free-floating servicer, three arms, compliant suction end-effectors, capture bag), using damped least-squares IK with null-space elbow guidance.</span></li>
+      <li><span class="zh">设计“璇玑”夹层面板双稳态 Kresling 折纸弹舱，用 Abaqus 壳单元分析压缩突跳与充气弹开，压紧态几乎不储能；PLA 打印双稳样机验证突跳与压紧态保持。</span><span class="en">Designed a sandwich-panel bistable Kresling origami bay; Abaqus shell FEA of snap-through and inflation-driven deployment, with nearly zero stored energy when stowed; a PLA bistable prototype verified snap-through and stowed-state holding.</span></li>
+    </ul>
+  </article>
+
+  <article class="proj">
+    <span class="award"><span class="zh">国家级大学生创新训练项目 · 结题一等 · 负责人 · 2026</span><span class="en">National Undergraduate Innovation Program · Rated Excellent · PI · 2026</span></span>
+    <h3><span class="zh">面向小提琴演奏机器人的七自由度机械臂视觉定位与柔顺控制</span><span class="en">Visual localisation and compliant control of a 7-DOF arm for a violin-playing robot</span></h3>
+    <p class="meta"><span class="zh">技术路线｜机构设计｜控制仿真｜固件｜实物验证</span><span class="en">System design · Mechanisms · Control · Firmware · Hardware validation</span></p>
+    <div class="gallery g3">
+      <figure class="fig"><div class="box cover"><img src="assets/violin_arm.jpg" alt="7-DOF arm bowing the violin"></div><figcaption><span class="zh">七自由度机械臂运弓，琴体由自定心夹具固定</span><span class="en">7-DOF arm bowing; the violin sits in a self-centring clamp</span></figcaption></figure>
+      <figure class="fig"><div class="box cover"><img src="assets/violin_press.jpg" alt="String-pressing mechanism"></div><figcaption><span class="zh">“XY 丝杠换位 + 偏心槽凸轮正驱动”压弦机构</span><span class="en">XY lead-screw + positive-drive cam string presser</span></figcaption></figure>
+      <figure class="fig"><div class="box cover"><img src="assets/violin.jpg" alt="Lab setup"></div><figcaption><span class="zh">实验台全景</span><span class="en">Bench setup</span></figcaption></figure>
+    </div>
+    <div class="nums">
+      <span class="num"><b>~3%</b> <span class="zh">仿真弓压稳态误差</span><span class="en">steady-state bow-force error (simulation)</span></span>
+      <span class="num"><b>3</b> <span class="zh">个摆放位置均能自主对准拉弦</span><span class="en">violin placements, all aligned autonomously</span></span>
+      <span class="num"><b>16</b> <span class="zh">个音</span><span class="en">notes played</span></span>
+      <span class="num"><b>94.33</b> <span class="zh">结题评分（一等）</span><span class="en">final review score (Excellent)</span></span>
+    </div>
+    <ul>
+      <li><span class="zh">设计琴体自定心夹持、直连六维力传感器的琴弓夹具，以及无需回位弹簧的“XY 丝杠换位 + 偏心槽凸轮正驱动”压弦机构；自己编写了步进电机与舵机联动的固件。</span><span class="en">Designed a self-centring violin clamp, a bow holder mounted directly on a 6-axis F/T sensor, and a spring-free XY-lead-screw + positive-drive cam string presser; wrote the stepper–servo firmware myself.</span></li>
+      <li><span class="zh">手眼标定加 ArUco 定位起弓点；一维法向导纳外环加计算力矩内环控制运弓。</span><span class="en">Hand–eye calibration and ArUco markers locate the bowing start point; bowing uses a normal-direction admittance outer loop over a computed-torque inner loop.</span></li>
+      <li><span class="zh">入选校“提升计划”；团队形成发明专利申请 4 项，其中“小提琴演奏机器人自适应运弓控制方法”为本人第一发明人。</span><span class="en">Selected for the university’s Enhancement Program; four invention patent applications, including one on adaptive bowing control with me as first inventor.</span></li>
+    </ul>
+  </article>
+
+  <article class="proj">
+    <span class="award"><span class="zh">中国国际大学生创新大赛 · 入围国赛 · 校赛金奖 · 核心成员 · 2026</span><span class="en">China International College Students’ Innovation Competition · National finalist · University Gold · Core member · 2026</span></span>
+    <h3><span class="zh">无传感器的低成本多模态视觉感知绳驱灵巧手</span><span class="en">A low-cost tendon-driven dexterous hand with sensorless, vision-based proprioception</span></h3>
+    <p class="meta"><span class="zh">技术梳理｜路演材料</span><span class="en">Technical write-up · Pitch</span></p>
+    <div class="side">
+      <figure class="fig"><div class="box cover"><img src="assets/hand.jpg" alt="Tendon-driven dexterous hand with monitoring camera"></div><figcaption><span class="zh">18 自由度绳驱灵巧手与监视相机</span><span class="en">18-DOF tendon-driven hand with its monitoring camera</span></figcaption></figure>
+    <div>
+    <div class="nums">
+      <span class="num"><b>≥150 Hz</b> <span class="zh">视觉反馈</span><span class="en">visual feedback</span></span>
+      <span class="num"><b>≤1.14°</b> <span class="zh">关节角误差</span><span class="en">joint-angle error</span></span>
+      <span class="num"><b>≤0.49 N</b> <span class="zh">法向力误差</span><span class="en">normal-force error</span></span>
+    </div>
+    <ul>
+      <li><span class="zh">前臂内一台相机观测 13 组驱动绳的 26 个标记点，由绳索位移反解关节角与指尖力，指端无分布式传感器。</span><span class="en">One forearm camera tracks 26 markers on 13 tendon groups and recovers joint angles and fingertip forces from tendon displacement, with no fingertip sensors.</span></li>
+      <li><span class="zh">本人负责国赛网评材料中项目背景与核心技术部分的梳理和表达；参与发明专利 1 项（第 4 发明人）。绳驱灵巧手的在轨重标定研究见上方第二作者论文。</span><span class="en">I wrote up the project background and core technology for the national review; 4th inventor on one patent. See my second-author paper above for related work on in-orbit recalibration of tendon-driven hands.</span></li>
+    </ul>
+    </div>
+    </div>
+  </article>
+</section>
+
+<section id="education">
+  <h2><span class="zh">教育与荣誉</span><span class="en">Education &amp; Honors</span></h2>
+  <div class="edu">
+    <div class="card">
+      <h3><span class="zh">哈尔滨工业大学</span><span class="en">Harbin Institute of Technology</span></h3>
+      <div class="meta"><span class="zh">未来技术学院 · 智能机器人 · 本科 · 2024.9 – 至今</span><span class="en">B.Eng. in Intelligent Robotics, School of Future Technology · 2024 – present</span></div>
+      <ul>
+        <li><span class="zh">GPA 3.94/4.00，平均学分绩 94.161，专业排名 3/101</span><span class="en">GPA 3.94/4.00 (average 94.161), ranked 3/101</span></li>
+        <li><span class="zh">材料力学 100、机械原理 100、电工技术 99.1、大学物理 99、C 程序设计 96.5、数学分析 96</span><span class="en">Mechanics of Materials 100, Theory of Machines and Mechanisms 100, Electrical Engineering 99.1, University Physics 99, C Programming 96.5, Mathematical Analysis 96</span></li>
+        <li><span class="zh">CET-4 619</span><span class="en">CET-4: 619</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="zh">牛津大学 Wadham College</span><span class="en">Wadham College, University of Oxford</span></h3>
+      <div class="meta"><span class="zh">研学项目 · 2026.8</span><span class="en">Study programme · Aug 2026</span></div>
+      <ul><li><span class="zh">优秀学员</span><span class="en">Outstanding Participant</span></li></ul>
+      <h3 style="margin-top:14px"><span class="zh">专利与软著</span><span class="en">Patents</span></h3>
+      <ul>
+        <li><span class="zh">已受理国家发明专利 5 项（第一发明人 2 项），软件著作权 1 项</span><span class="en">5 Chinese invention patent applications (first inventor on 2); 1 software copyright</span></li>
+        <li><span class="zh">常用工具：SolidWorks、MATLAB/Simulink、Python、MuJoCo、Abaqus、Arduino</span><span class="en">Tools: SolidWorks, MATLAB/Simulink, Python, MuJoCo, Abaqus, Arduino</span></li>
+      </ul>
+    </div>
+  </div>
+  <ul class="honors">
+    <li><span class="d">2026.11</span><span><span class="zh">“挑战杯”揭榜挂帅擂台赛（高端装备领域）<span class="s">全国一等奖</span>，项目负责人</span><span class="en"><span class="s">National First Prize</span>, “Challenge Cup” Open-Call Competition (High-End Equipment), team leader</span></span></li>
+    <li><span class="d">2025.12</span><span><span class="zh"><span class="s">本科生国家奖学金</span></span><span class="en"><span class="s">National Scholarship</span> for undergraduates</span></span></li>
+    <li><span class="d">2026.05</span><span><span class="zh">美国大学生数学建模竞赛 <span class="s">Finalist</span>（前 0.2%）</span><span class="en">Mathematical Contest in Modeling, <span class="s">Finalist</span> (top 0.2%)</span></span></li>
+    <li><span class="d">2026.10</span><span><span class="zh">“善义奖学金”一等奖（院士奖学金，全院唯一）</span><span class="en">Shanyi Scholarship, First Class (academician-endowed; sole recipient in the school)</span></span></li>
+    <li><span class="d">2026.05</span><span><span class="zh">黑龙江省三好学生</span><span class="en">Heilongjiang Provincial Merit Student</span></span></li>
+    <li><span class="d">2026.11</span><span><span class="zh">全国大学生数学建模竞赛黑龙江赛区一等奖</span><span class="en">CUMCM, Heilongjiang Division, First Prize</span></span></li>
+    <li><span class="d">2026.07</span><span><span class="zh">中国国际大学生创新大赛哈尔滨工业大学校赛金奖</span><span class="en">China International College Students’ Innovation Competition, HIT Gold Award</span></span></li>
+    <li><span class="d">2025.08</span><span><span class="zh">“全国大学生 5 分钟科研英语演讲”大赛全国三等奖</span><span class="en">National 5-Minute Research English Presentation Contest, Third Prize</span></span></li>
+    <li><span class="d">2025–2026</span><span><span class="zh">人民奖学金一等 ×3、二等 ×1；“优秀学生标兵”；“优秀团员标兵”</span><span class="en">People’s Scholarship (First Class ×3, Second Class ×1); Model Student; Model Youth League Member</span></span></li>
+    <li><span class="d"><span class="zh">合计</span><span class="en">Total</span></span><span><span class="zh">省部级以上奖项 17 项；志愿服务 500 余小时</span><span class="en">17 provincial-level or higher awards; 500+ hours of volunteer service</span></span></li>
+  </ul>
+</section>
+</div>
+
+<footer>© 2026 <span class="zh">李建融</span><span class="en">Jianrong Li</span> · <span class="zh">最后更新：2026 年 12 月</span><span class="en">Last updated: December 2026</span></footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  function setLang(l){
+    root.setAttribute('data-lang',l); root.setAttribute('lang',l==='en'?'en':'zh-CN');
+    document.title=l==='en'?'Jianrong Li 李建融':'李建融 Jianrong Li';
+    document.querySelectorAll('[data-lang-set]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-lang-set')===l))});
+    try{localStorage.setItem('lang',l)}catch(e){}
+  }
+  function curTheme(){var t=root.getAttribute('data-theme');if(t)return t;return (window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}
+  function setTheme(t,save){root.setAttribute('data-theme',t);
+    document.querySelectorAll('[data-theme-set]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-theme-set')===t))});
+    if(save){try{localStorage.setItem('theme',t)}catch(e){}}}
+  var q=new URLSearchParams(location.search).get('lang'),saved=null;
+  try{saved=localStorage.getItem('lang')}catch(e){}
+  var nav=(navigator.language||'zh').toLowerCase();
+  setLang(q==='en'||q==='zh'?q:(saved||(nav.indexOf('zh')===0?'zh':'en')));
+  document.querySelectorAll('[data-lang-set]').forEach(function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-lang-set'))})});
+  setTheme(curTheme(),false);
+  document.querySelectorAll('[data-theme-set]').forEach(function(b){b.addEventListener('click',function(){setTheme(b.getAttribute('data-theme-set'),true)})});
+  var more=document.getElementById('moreNews'),news=document.getElementById('news');
+  more.addEventListener('click',function(){news.classList.add('open');more.hidden=true});
+  // lightbox
+  function open(src,cap,isVideo){
+    var lb=document.createElement('div');lb.className='lb';
+    var m=document.createElement(isVideo?'video':'img');m.src=src;
+    if(isVideo){m.autoplay=true;m.muted=true;m.loop=true;m.controls=true;m.playsInline=true}
+    lb.appendChild(m);
+    if(cap){var c=document.createElement('div');c.className='cap';c.textContent=cap;lb.appendChild(c)}
+    lb.addEventListener('click',function(e){if(e.target!==m||!isVideo)lb.remove()});
+    document.addEventListener('keydown',function k(e){if(e.key==='Escape'){lb.remove();document.removeEventListener('keydown',k)}});
+    document.body.appendChild(lb);
+  }
+  document.querySelectorAll('.fig .box').forEach(function(box){
+    box.addEventListener('click',function(){
+      var v=box.querySelector('video'),i=box.querySelector('img');
+      var capEl=box.parentNode.querySelector('figcaption span:not([hidden])');
+      var cap='';var cs=box.parentNode.querySelectorAll('figcaption > span');
+      cs.forEach(function(s){if(getComputedStyle(s).display!=='none')cap=s.textContent});
+      if(v)open(v.getAttribute('src'),cap,true);else if(i)open(i.getAttribute('src'),cap,false);
+    });
+  });
+  document.querySelectorAll('[data-lb]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();open(a.getAttribute('data-lb'),a.getAttribute('data-cap'),false)})});
+})();
+</script>
+</body>
+</html>
